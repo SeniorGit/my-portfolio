@@ -1,32 +1,27 @@
 import { RevealOnScroll } from "@/components/RevealOnScroll"
-import { Parallax } from "@/components/Parallax"
 import { SectionHeader } from "@/components/ui/section-header"
 import { Container } from "@/components/ui/container"
 import { Tag } from "@/components/ui/tag"
-import Mockup from "@/assets/Mockup.png"
 
 const EXPERIENCES = [
   {
     id: 1,
     company: "PT Mobilitas Digital Indonesia (MODA)",
     role: "Fullstack Developer — Contract",
-    period: "Sep 2026 – Present",
+    period: "Oct 2026 – Present",
     achievements: [
-      "Designed and developed a web-based logistics scheduling system to manage daily truck arrivals to suppliers and final destinations, including load volume management and workload balancing across work shifts.",
+      "Designed and developed the Trip Planning System for TMMIN, a web app to manage daily truck arrivals to suppliers and final destinations, including load volume management and workload balancing across work shifts.",
+      "Work on Kadou, a shuttle service in Jakarta, as a fullstack and mobile developer, building the mobile side with React Native.",
     ],
-    tech: ["React", "Node.js", "PostgreSQL", "Git", "Koa", "Postman"],
+    tech: ["React", "React Native", "Node.js", "PostgreSQL", "Git", "Koa", "Postman"],
   },
   {
     id: 2,
-    company: "HUMIC Engineering Research Center",
-    role: "Frontend Web Developer — Intern",
-    period: "Sep 2024 – Jan 2025",
-    achievements: [
-      "Implemented the user interface of an online consultation application (menus, navigation, and page layouts) from UI team designs into responsive web components using Next.js.",
-      "Implemented UI/UX designs into a responsive and interactive website using Next.js and React.",
-      "Collaborated across teams (design & backend) in the review and testing process to ensure visual consistency and user interface quality.",
-    ],
-    tech: ["React", "TypeScript", "CSS3", "Next.js", "Git"],
+    company: "PT Mobilitas Digital Indonesia (MODA)",
+    role: "Internship",
+    period: "Nov 2025 – Oct 2026",
+    achievements: [],
+    tech: [],
   },
 ]
 
@@ -37,7 +32,7 @@ export function Experience() {
         <SectionHeader index="03" eyebrow="Experience" title="Work Experience" />
 
         <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-8">
             {EXPERIENCES.map((exp) => (
               <RevealOnScroll key={exp.id}>
                 <article className="grid gap-4 border-t border-border py-10 first:border-t-0 first:pt-0 md:grid-cols-[10rem_1fr] md:gap-8">
@@ -62,28 +57,6 @@ export function Experience() {
                 </article>
               </RevealOnScroll>
             ))}
-          </div>
-
-          <div className="lg:col-span-5">
-            <RevealOnScroll strong>
-              <figure>
-                <Parallax distance={16}>
-                  <div className="theme-surface rounded-sm border border-border bg-card p-3">
-                    <img
-                      src={Mockup}
-                      alt="Consulife platform interface preview"
-                      width={960}
-                      height={600}
-                      loading="lazy"
-                      className="w-full"
-                    />
-                  </div>
-                </Parallax>
-                <figcaption className="mt-4 text-sm text-muted-foreground">
-                  Consulife — a consultation platform built with React and TypeScript.
-                </figcaption>
-              </figure>
-            </RevealOnScroll>
           </div>
         </div>
       </Container>

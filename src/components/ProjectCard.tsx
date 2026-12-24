@@ -2,15 +2,13 @@ import { FiExternalLink, FiGithub } from "react-icons/fi"
 import { Button } from "@/components/ui/button"
 import { Tag } from "@/components/ui/tag"
 import { RevealOnScroll } from "@/components/RevealOnScroll"
-import { Parallax } from "@/components/Parallax"
 import { DrawLine } from "@/components/DrawLine"
-import { ImageCurtain } from "@/components/ImageCurtain"
+import { ProjectImage } from "@/components/ProjectImage"
 import type { Project } from "@/lib/projects"
 
 interface ProjectCardProps {
   project: Project
   variant: "featured" | "practice"
-  /** 1-based position, shown as a numeral on featured cards. */
   index?: number
 }
 
@@ -40,16 +38,7 @@ export function ProjectCard({ project, variant, index }: ProjectCardProps) {
   if (variant === "practice") {
     return (
       <article className="group flex h-full flex-col border-t border-border pt-5">
-        <div className="overflow-hidden rounded-sm border border-border">
-          <img
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            width={640}
-            height={400}
-            loading="lazy"
-            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-        </div>
+        <ProjectImage project={project} variant="practice" />
         <div className="mt-5 flex flex-1 flex-col gap-3">
           <div>
             <h3 className="font-display text-2xl text-foreground">{project.title}</h3>
@@ -73,18 +62,7 @@ export function ProjectCard({ project, variant, index }: ProjectCardProps) {
     <article className="group grid gap-8 lg:grid-cols-12 lg:gap-12">
       <DrawLine className="lg:col-span-12" />
       <div className="lg:col-span-7">
-        <ImageCurtain className="rounded-sm border border-border">
-          <Parallax distance={14}>
-            <img
-              src={project.image}
-              alt={`${project.title} screenshot`}
-              width={800}
-              height={500}
-              loading="lazy"
-              className="aspect-[16/10] w-full scale-105 object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            />
-          </Parallax>
-        </ImageCurtain>
+        <ProjectImage project={project} variant="featured" />
       </div>
       <RevealOnScroll delayMs={100} className="flex flex-col gap-5 lg:col-span-5">
         <div>

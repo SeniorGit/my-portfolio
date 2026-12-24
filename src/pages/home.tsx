@@ -1,22 +1,13 @@
-import { lazy, Suspense, useState } from "react"
-import { Navbar } from "@/components/navBar"
-import { Hero } from "./hero"
-import { Footer } from "@/components/Footer"
+import { lazy, Suspense } from "react"
+import { Story } from "@/story/Story"
 
-const BelowFold = lazy(() => import("./below-fold"))
+const PlainHome = lazy(() => import("./plain-home"))
 
-export default function Home() {
-  const [ready, setReady] = useState(false)
+export default function Home({ story, onStoryFail }: { story: boolean; onStoryFail: () => void }) {
+  if (story) return <Story onFail={onStoryFail} />
   return (
-    <div className="page-in">
-      <Navbar observe={ready} />
-      <main id="main">
-        <Hero />
-        <Suspense fallback={<div className="min-h-screen" />}>
-          <BelowFold onReady={() => setReady(true)} />
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+    <Suspense fallback={null}>
+      <PlainHome />
+    </Suspense>
   )
 }
