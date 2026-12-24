@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import type { MouseEvent } from "react"
 import { FiMenu, FiX } from "react-icons/fi"
 import { cn } from "@/lib/utils"
-import { scrollToTarget } from "@/lib/motion"
+import { scrollToTarget } from "@/lib/scroll"
 import { ThemeToggle } from "@/components/ThemeToggle"
 
 const LINKS = [
@@ -19,13 +19,11 @@ export function Navbar({ observe = true }: { observe?: boolean }) {
   const menuRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
-  // Active link = the section crossing the middle band of the viewport.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActiveSection(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     )
-    // "hero" has no nav link; observing it clears the highlight at the top of the page.
     ;["hero", ...LINKS.map((l) => l.sectionId)].forEach((id) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)

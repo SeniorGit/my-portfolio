@@ -1,11 +1,10 @@
-import Consulife from "@/assets/Consulife.png"
 import TodoListMockup from "@/assets/ToDoListMockUp.png"
-import MemoryCard from "@/assets/MemoryCard.png"
-import RockPaperScissor from "@/assets/RockPaperScissor.png"
-import Calculator from "@/assets/Calculator.png"
-import EtchASketch from "@/assets/EtchASketch.png"
-import TicTacToe from "@/assets/TicTacToe.png"
-import FormCv from "@/assets/FormCv.png"
+import MemoryCard from "@/assets/mock-memory-card.jpg"
+import RockPaperScissor from "@/assets/mock-rock-paper-scissors.jpg"
+import Calculator from "@/assets/mock-calculator.jpg"
+import EtchASketch from "@/assets/mock-etch-a-sketch.jpg"
+import TicTacToe from "@/assets/mock-tic-tac-toe.jpg"
+import FormCv from "@/assets/mock-cv-generator.jpg"
 
 export type ProjectCategory = "featured" | "practice"
 
@@ -25,23 +24,6 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  {
-    id: "consulife",
-    title: "Consulife",
-    subtitle: "Psychology Consultation Platform",
-    description:
-      "A web-based application for online psychology consultations, where users can schedule chats or video calls with psychologists.",
-    image: Consulife,
-    tech: ["React", "TypeScript", "Next.js", "CSS3"],
-    liveUrl: "https://consulife.humicprototyping.com/",
-    category: "featured",
-    problem:
-      "CoE Humic needed a redesigned consultation platform that felt trustworthy and worked reliably across devices for both patients and psychologists.",
-    solution:
-      "Rebuilt the UI from Figma designs into a responsive, production React/Next.js frontend, integrating REST APIs for scheduling and an AI-assisted psychological condition detector.",
-    decision:
-      "Prioritized pixel-accurate, cross-browser layouts over adding extra client-side features, since trust and consistency mattered more than novelty for a mental-health product.",
-  },
   {
     id: "todo-list",
     title: "TodoList App",

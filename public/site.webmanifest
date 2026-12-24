@@ -1,11 +1,11 @@
 {
-  "name": "Alfito Nur Fadhila - Fullstack Developer",
+  "name": "Alfito Nur Fadhila",
   "short_name": "Alfito Portfolio",
-  "description": "Portfolio of Alfito Nur Fadhila - Fullstack Developer",
+  "description": "Portfolio of Alfito Nur Fadhila, fullstack and mobile developer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FAFAF8",
-  "theme_color": "#FAFAF8",
+  "background_color": "#c6bff2",
+  "theme_color": "#c6bff2",
   "icons": [
     {
       "src": "/icons192.png",

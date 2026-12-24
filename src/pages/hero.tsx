@@ -6,12 +6,14 @@ import { SocialLink } from "@/components/SocialLink"
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { gsap, prefersReducedMotion } from "@/lib/motion"
+import { detectMode } from "@/gl/capability"
+import { useGL } from "@/gl/useGL"
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const fieldRef = useGL<HTMLDivElement>(detectMode() === "gl")
 
-  // Section transition: hero content drifts up and fades as the next section arrives.
   useLayoutEffect(() => {
     const section = sectionRef.current
     const content = contentRef.current
@@ -28,7 +30,8 @@ export function Hero() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="hero" className="pb-section pt-16 md:pt-28">
+    <section ref={sectionRef} id="hero" className="relative pb-section pt-16 md:pt-28">
+      <div ref={fieldRef} data-gl-field aria-hidden="true" className="pointer-events-none absolute inset-0" />
       <Container>
         <div ref={contentRef}>
           <RevealOnScroll>
@@ -46,8 +49,8 @@ export function Hero() {
           <div className="mt-12 md:mt-20">
             <p className="max-w-2xl text-lead text-foreground">
               Fresh graduate in Computer Science building production
-              React/TypeScript and Node.js applications — from a live
-              consultation platform to self-directed full-stack projects.
+              React/TypeScript and Node.js applications — from logistics
+              scheduling to self-directed full-stack projects.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Button size="lg" asChild>
